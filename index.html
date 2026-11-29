@@ -1,496 +1,91 @@
 
-/* ==========================================
-   ASHFIELD STAFF TRAINING ACADEMY
-   COMPLETE WEBSITE SCRIPT
-========================================== */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ashfield | Staff Training Academy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">A</span>
+      <span>ASHFIELD<small>STAFF TRAINING ACADEMY</small></span>
+    </a>
+    <span class="header-label">STAFF DEVELOPMENT</span>
+  </header>
 
-const SUPABASE_URL = "https://hbojxfqhlagdpcooxzeb.supabase.co";
-const SUPABASE_KEY = "sb_publishable_0tAOZEjdUi14QMlJnLfrJA_UYqNwNvt";
-
-const library = document.createElement("script");
-library.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
-library.onload = initialiseAcademy;
-library.onerror = () => alert("Could not load the academy service.");
-document.head.appendChild(library);
-
-function initialiseAcademy() {
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  const loginButton = document.getElementById("loginButton");
-  const loginPanel = document.querySelector(".login-panel");
-
-  function element(tag, text, className) {
-    const item = document.createElement(tag);
-    if (text !== undefined) item.textContent = text;
-    if (className) item.className = className;
-    return item;
-  }
-
-  function loginMessage(text, error = false) {
-    let output = document.getElementById("loginMessage");
-
-    if (!output) {
-      output = element("p");
-      output.id = "loginMessage";
-      loginPanel.appendChild(output);
-    }
-
-    output.textContent = text;
-    output.style.color = error ? "#b42318" : "#176b43";
-  }
-
-  async function getProfile(user) {
-    const { data, error } = await db
-      .from("profiles")
-      .select("role")
-      .eq("id", user.id)
-      .maybeSingle();
-
-    if (error || !data) {
-      throw new Error("Your staff profile could not be found.");
-    }
-
-    return data;
-  }
-
-  /* ==========================================
-     FULL SCREEN ACADEMY DASHBOARD
-  ========================================== */
-
-  async function openAcademy(user, role) {
-    const isManager = ["owner", "executive_headteacher"].includes(role);
-
-    const app = element("div", undefined, "academy-app");
-    app.id = "academyDashboard";
-
-    app.innerHTML = `
-      <aside class="app-sidebar">
-        <div class="sidebar-brand">
-          <div class="brand-icon">A</div>
-          <div>ASHFIELD<small>STAFF TRAINING ACADEMY</small></div>
-        </div>
-
-        <div class="sidebar-label">MAIN MENU</div>
-
-        <nav class="app-navigation">
-          <button class="nav-item active" data-page="dashboard">▦ Dashboard</button>
-          <button class="nav-item" data-page="courses">▤ Training courses</button>
-          <button class="nav-item" data-page="staff">♙ Staff management</button>
-          <button class="nav-item" data-page="assessments">✓ Assessments</button>
-          <button class="nav-item" data-page="certificates">★ Certificates</button>
-        </nav>
-
-        <div class="sidebar-label">ACCOUNT</div>
-        <button class="nav-item" data-page="settings">⚙ Settings</button>
-
-        <div class="sidebar-user">
-          <strong></strong>
-          <small></small>
-          <button id="academyLogout">Sign out</button>
-        </div>
-      </aside>
-
-      <section class="app-main">
-        <header class="app-topbar">
-          <div>
-            <strong id="pageTitle">Dashboard</strong>
-            <small>ASHFIELD STAFF TRAINING ACADEMY</small>
-          </div>
-          <span class="user-pill"></span>
-        </header>
-        <div class="app-content" id="appContent"></div>
-      </section>
-
-      <div class="academy-modal" id="academyModal">
-        <div class="modal-panel">
-          <button class="modal-close" id="closeModal">×</button>
-          <div id="modalContent"></div>
-        </div>
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">WELCOME TO YOUR LEARNING HUB</span>
+        <h1>Learn. Develop.<br><span>Achieve.</span></h1>
+        <p>Welcome to the Ashfield Staff Training Academy. Access your training, develop your skills and keep track of your professional learning.</p>
+        <a class="primary-button" href="#login">Access staff portal <span>→</span></a>
       </div>
-    `;
+      <div class="hero-card">
+        <div class="hero-card-icon">✦</div>
+        <p>YOUR DEVELOPMENT MATTERS</p>
+        <h2>Supporting every member of our team.</h2>
+        <span>ASHFIELD STAFF TRAINING</span>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="section-heading">
+        <span class="eyebrow">YOUR LEARNING SPACE</span>
+        <h2>Everything in one place.</h2>
+        <p>Your training journey starts here.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="feature-icon">▤</div>
+          <h3>Training courses</h3>
+          <p>Access your assigned staff training and learning materials.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">✓</div>
+          <h3>Assessments</h3>
+          <p>Complete quizzes and check your understanding.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">★</div>
+          <h3>Certificates</h3>
+          <p>View certificates awarded for completed courses.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">↗</div>
+          <h3>Progress tracking</h3>
+          <p>Keep track of your learning and course completion.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="login-section" id="login">
+      <div>
+        <span class="eyebrow">STAFF ACCESS</span>
+        <h2>Ready to start learning?</h2>
+        <p>Sign in to access your personal training dashboard.</p>
+      </div>
+      <div class="login-panel">
+        <h3>Staff portal</h3>
+        <p>Your secure staff login will be available here.</p>
+        <button class="primary-button" id="loginButton" type="button">Staff sign in →</button>
+        <small>Accounts are created by an academy administrator.</small>
+        <p id="loginMessage" class="login-message" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>ASHFIELD STAFF TRAINING ACADEMY</strong>
+    <p>Learning and development for every member of staff.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
 
-    // IMPORTANT: Replace the WHOLE homepage, not just <main>.
-    document.body.replaceChildren(app);
-
-    app.querySelector(".sidebar-user strong").textContent =
-      role.replaceAll("_", " ").toUpperCase();
-
-    app.querySelector(".sidebar-user small").textContent = user.email;
-    app.querySelector(".user-pill").textContent =
-      role.replaceAll("_", " ");
-
-    const content = app.querySelector("#appContent");
-    const modal = app.querySelector("#academyModal");
-    const modalContent = app.querySelector("#modalContent");
-
-    function closeModal() {
-      modal.classList.remove("open");
-      modalContent.replaceChildren();
-    }
-
-    function openModal(html) {
-      modalContent.innerHTML = html;
-      modal.classList.add("open");
-    }
-
-    app.querySelector("#closeModal").addEventListener("click", closeModal);
-
-    modal.addEventListener("click", event => {
-      if (event.target === modal) closeModal();
-    });
-
-    app.querySelector("#academyLogout").addEventListener("click", async () => {
-      const { error } = await db.auth.signOut();
-
-      if (error) {
-        alert("Unable to sign out. Please try again.");
-        return;
-      }
-
-      location.reload();
-    });
-
-    /* COURSES DATABASE */
-
-    async function getCourses() {
-      const { data, error } = await db
-        .from("courses")
-        .select("id,title,description,status,created_at")
-        .order("created_at", { ascending: false });
-
-      if (error) throw error;
-      return data || [];
-    }
-
-    function courseCard(course) {
-      const card = element("article", undefined, "app-course-card");
-      card.appendChild(element("h3", course.title));
-      card.appendChild(element("p", course.description || "No description provided."));
-      card.appendChild(element("span", course.status.toUpperCase(), "course-status"));
-
-      if (isManager) {
-        const actions = element("div", undefined, "course-controls");
-
-        const publish = element(
-          "button",
-          course.status === "published" ? "Unpublish" : "Publish",
-          "secondary-button"
-        );
-
-        publish.addEventListener("click", async () => {
-          const status = course.status === "published" ? "draft" : "published";
-
-          const { error } = await db
-            .from("courses")
-            .update({ status })
-            .eq("id", course.id);
-
-          if (error) {
-            alert(error.message);
-            return;
-          }
-
-          await showPage("courses");
-        });
-
-        const remove = element("button", "Delete", "delete-button");
-
-        remove.addEventListener("click", async () => {
-          if (!confirm("Delete this course?")) return;
-
-          const { error } = await db
-            .from("courses")
-            .delete()
-            .eq("id", course.id);
-
-          if (error) {
-            alert(error.message);
-            return;
-          }
-
-          await showPage("courses");
-        });
-
-        actions.append(publish, remove);
-        card.appendChild(actions);
-      }
-
-      return card;
-    }
-
-    /* CREATE COURSE POPUP */
-
-    function createCoursePopup() {
-      openModal(`
-        <span class="eyebrow">COURSE MANAGEMENT</span>
-        <h2>Create a training course</h2>
-        <p>Set up a new course for Ashfield staff.</p>
-
-        <form id="courseForm" class="modal-form">
-          <label>Course title</label>
-          <input name="title" required maxlength="120"
-            placeholder="e.g. Safeguarding Awareness">
-
-          <label>Course description</label>
-          <textarea name="description" required
-            placeholder="Describe what staff will learn..."></textarea>
-
-          <div class="modal-actions">
-            <button type="button" class="secondary-button" id="cancelCourse">Cancel</button>
-            <button type="submit" class="primary-button">Create course</button>
-          </div>
-        </form>
-      `);
-
-      modalContent.querySelector("#cancelCourse")
-        .addEventListener("click", closeModal);
-
-      modalContent.querySelector("#courseForm")
-        .addEventListener("submit", async event => {
-          event.preventDefault();
-
-          const form = event.currentTarget;
-          const button = form.querySelector('[type="submit"]');
-
-          button.disabled = true;
-          button.textContent = "Creating...";
-
-          const { error } = await db.from("courses").insert({
-            title: form.elements.title.value.trim(),
-            description: form.elements.description.value.trim(),
-            status: "draft",
-            created_by: user.id
-          });
-
-          if (error) {
-            alert(error.message);
-            button.disabled = false;
-            button.textContent = "Create course";
-            return;
-          }
-
-          closeModal();
-          await showPage("courses");
-        });
-    }
-
-    /* PAGE NAVIGATION */
-
-    async function showPage(page) {
-      content.replaceChildren();
-
-      app.querySelectorAll(".nav-item[data-page]").forEach(button => {
-        button.classList.toggle("active", button.dataset.page === page);
-      });
-
-      const names = {
-        dashboard: "Dashboard",
-        courses: "Training courses",
-        staff: "Staff management",
-        assessments: "Assessments",
-        certificates: "Certificates",
-        settings: "Settings"
-      };
-
-      app.querySelector("#pageTitle").textContent = names[page];
-
-      if (page === "dashboard") {
-        content.innerHTML = `
-          <div class="welcome-heading">
-            <span class="eyebrow">YOUR ACADEMY OVERVIEW</span>
-            <h1>Welcome to Ashfield.</h1>
-            <p>Manage staff learning and development from one place.</p>
-          </div>
-
-          <div class="overview-grid">
-            <div class="overview-card">
-              <span>TRAINING COURSES</span>
-              <strong id="totalCourses">—</strong>
-            </div>
-            <div class="overview-card">
-              <span>PUBLISHED COURSES</span>
-              <strong id="publishedCourses">—</strong>
-            </div>
-            <div class="overview-card">
-              <span>YOUR ROLE</span>
-              <strong>${role === "owner" ? "Owner" : "Manager"}</strong>
-            </div>
-          </div>
-
-          <div class="page-panel">
-            <h2>Quick actions</h2>
-            <div class="quick-actions">
-              ${isManager ? '<button class="primary-button" id="quickCreate">+ Create a course</button>' : ""}
-              <button class="secondary-button" id="quickView">View courses</button>
-            </div>
-          </div>
-
-          <div class="page-panel">
-            <h2>Recent courses</h2>
-            <div id="recentCourses" class="app-course-grid"></div>
-          </div>
-        `;
-
-        if (isManager) {
-          content.querySelector("#quickCreate")
-            .addEventListener("click", createCoursePopup);
-        }
-
-        content.querySelector("#quickView")
-          .addEventListener("click", () => showPage("courses"));
-
-        try {
-          const courses = await getCourses();
-
-          content.querySelector("#totalCourses").textContent = courses.length;
-          content.querySelector("#publishedCourses").textContent =
-            courses.filter(c => c.status === "published").length;
-
-          const recent = content.querySelector("#recentCourses");
-
-          if (!courses.length) {
-            recent.textContent = "No courses created yet.";
-          } else {
-            courses.slice(0, 3).forEach(c => recent.appendChild(courseCard(c)));
-          }
-        } catch (error) {
-          content.querySelector("#recentCourses").textContent =
-            "Could not load courses.";
-        }
-
-        return;
-      }
-
-      if (page === "courses") {
-        content.innerHTML = `
-          <div class="page-heading">
-            <div>
-              <span class="eyebrow">LEARNING AND DEVELOPMENT</span>
-              <h1>Training courses</h1>
-              <p>View and manage academy training.</p>
-            </div>
-            ${isManager ? '<button class="primary-button" id="createCourse">+ Create course</button>' : ""}
-          </div>
-          <div id="allCourses" class="app-course-grid"></div>
-        `;
-
-        if (isManager) {
-          content.querySelector("#createCourse")
-            .addEventListener("click", createCoursePopup);
-        }
-
-        const list = content.querySelector("#allCourses");
-
-        try {
-          const courses = await getCourses();
-
-          if (!courses.length) {
-            list.textContent = "No training courses available yet.";
-          } else {
-            courses.forEach(c => list.appendChild(courseCard(c)));
-          }
-        } catch (error) {
-          list.textContent = "Could not load courses: " + error.message;
-        }
-
-        return;
-      }
-
-      const pages = {
-        staff: ["Staff management", "Staff accounts and academy permissions."],
-        assessments: ["Assessments", "Quizzes and staff knowledge checks."],
-        certificates: ["Certificates", "Completed training and certificates."],
-        settings: ["Academy settings", "Manage your academy configuration."]
-      };
-
-      content.innerHTML = `
-        <div class="page-heading">
-          <div>
-            <span class="eyebrow">ASHFIELD ACADEMY</span>
-            <h1>${pages[page][0]}</h1>
-            <p>${pages[page][1]}</p>
-          </div>
-        </div>
-        <div class="page-panel">
-          <h2>${pages[page][0]}</h2>
-          <p>This section is ready for its features to be added.</p>
-        </div>
-      `;
-    }
-
-    app.querySelectorAll(".nav-item[data-page]").forEach(button => {
-      button.addEventListener("click", () => showPage(button.dataset.page));
-    });
-
-    await showPage("dashboard");
-  }
-
-  /* LOGIN FORM */
-
-  loginButton.addEventListener("click", () => {
-    if (document.getElementById("staffLoginForm")) return;
-
-    const form = element("form");
-    form.id = "staffLoginForm";
-    form.className = "modal-form";
-
-    const emailLabel = element("label", "Staff email address");
-    const email = element("input");
-    email.type = "email";
-    email.required = true;
-    email.autocomplete = "username";
-
-    const passwordLabel = element("label", "Password");
-    const password = element("input");
-    password.type = "password";
-    password.required = true;
-    password.autocomplete = "current-password";
-
-    const submit = element("button", "Sign in securely", "primary-button");
-    submit.type = "submit";
-
-    form.append(emailLabel, email, passwordLabel, password, submit);
-    loginPanel.insertBefore(form, loginButton);
-    loginButton.style.display = "none";
-
-    form.addEventListener("submit", async event => {
-      event.preventDefault();
-
-      submit.disabled = true;
-      submit.textContent = "Signing in...";
-
-      const { data, error } = await db.auth.signInWithPassword({
-        email: email.value,
-        password: password.value
-      });
-
-      if (error) {
-        loginMessage("Incorrect email or password. Please try again.", true);
-        submit.disabled = false;
-        submit.textContent = "Sign in securely";
-        return;
-      }
-
-      try {
-        const profile = await getProfile(data.user);
-        await openAcademy(data.user, profile.role);
-      } catch (error) {
-        loginMessage(error.message, true);
-        submit.disabled = false;
-        submit.textContent = "Sign in securely";
-      }
-    });
-  });
-
-  /* RESTORE EXISTING SESSION */
-
-  db.auth.getSession().then(async ({ data, error }) => {
-    if (error || !data.session) return;
-
-    try {
-      const profile = await getProfile(data.session.user);
-      await openAcademy(data.session.user, profile.role);
-    } catch (error) {
-      loginMessage(error.message, true);
-    }
   });
 }
