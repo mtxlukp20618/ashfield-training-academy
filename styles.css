@@ -322,3 +322,168 @@ footer p {
 
 
 }
+
+/* ASHFIELD OWNER DASHBOARD */
+
+.academy-dashboard {
+  padding: 55px 8%;
+  background: #f4f7fb;
+  min-height: 550px;
+}
+
+.dashboard-heading {
+  position: relative;
+  padding: 30px;
+  border-radius: 14px;
+  background: #102b4e;
+  color: white;
+  margin-bottom: 30px;
+}
+
+.dashboard-heading h2 {
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+.dashboard-heading p {
+  color: #d1dfed;
+}
+
+.role-label {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 6px 13px;
+  border-radius: 20px;
+  background: #245786;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.dashboard-content {
+  padding: 28px;
+  background: white;
+  border: 1px solid #e2e9f0;
+  border-radius: 14px;
+}
+
+.dashboard-content > h3 {
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+.course-form {
+  display: grid;
+  gap: 12px;
+  max-width: 600px;
+  padding: 22px;
+  margin-bottom: 30px;
+  background: #f5f8fc;
+  border: 1px solid #e1e9f1;
+  border-radius: 10px;
+}
+
+.course-form h3 {
+  margin-bottom: 5px;
+}
+
+.course-form label {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.course-form input,
+.course-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd7e3;
+  border-radius: 7px;
+  font: inherit;
+}
+
+.course-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.course-card {
+  padding: 22px;
+  border: 1px solid #e1e8ef;
+  border-radius: 10px;
+  background: white;
+}
+
+.course-card h4 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.course-card p {
+  color: #68798a;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.course-status {
+  display: inline-block;
+  padding: 5px 10px;
+  background: #e8f1fa;
+  color: #245786;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.course-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.secondary-button,
+.delete-button {
+  border: 1px solid #d3deea;
+  padding: 9px 13px;
+  border-radius: 6px;
+  background: white;
+  color: #245786;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.delete-button {
+  color: #a52b2b;
+  border-color: #edcccc;
+}
+
+.secondary-button:disabled {
+  opacity: 0.5;
+}
+
+.dashboard-heading .secondary-button {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+}
+
+@media (max-width: 600px) {
+  .academy-dashboard {
+    padding: 25px 5%;
+  }
+
+  .dashboard-heading .secondary-button {
+    position: static;
+    margin-top: 20px;
+  }
+
+  .dashboard-content {
+    padding: 18px;
+  }
+}
