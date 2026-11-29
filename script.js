@@ -744,7 +744,3 @@ async function initialiseAcademy() {
 }
 
 initialiseAcademy();
-
-
-  });
-}
