@@ -11,122 +11,114 @@
 <body>
 
   <header class="topbar">
-    <a class="brand" href="#">
-      <span class="brand-icon">A</span>
-      <span>
-        ASHFIELD
-        <small>STAFF TRAINING ACADEMY</small>
-      </span>
-    </a>
+    <div class="brand">
+      <div class="brand-logo">A</div>
+      <div>
+        <h2>Ashfield</h2>
+        <span>STAFF TRAINING ACADEMY</span>
+      </div>
+    </div>
 
-    <span class="header-label">STAFF DEVELOPMENT</span>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#courses">Training</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#login" class="login-button">Staff Login</a>
+    </nav>
   </header>
 
   <main>
-
-    <section class="hero">
+    <section class="hero" id="home">
       <div class="hero-content">
-        <span class="eyebrow">WELCOME TO YOUR LEARNING HUB</span>
-
-        <h1>
-          Learn. Develop.<br>
-          <span>Achieve.</span>
-        </h1>
-
+        <span class="eyebrow">ASHFIELD STAFF TRAINING ACADEMY</span>
+        <h1>Learn. Develop.<br><span>Achieve.</span></h1>
         <p>
-          Welcome to the Ashfield Staff Training Academy.
-          Access your training, develop your skills and keep
-          track of your professional learning.
+          Empowering our staff through professional development,
+          high-quality training and continuous learning.
         </p>
 
-        <a class="primary-button" href="#login">
-          Access staff portal <span>→</span>
-        </a>
+        <div class="hero-actions">
+          <a href="#courses" class="primary-button">Explore Training</a>
+          <a href="#about" class="secondary-button">Discover Ashfield</a>
+        </div>
       </div>
 
       <div class="hero-card">
         <div class="hero-card-icon">✦</div>
-        <p>YOUR DEVELOPMENT MATTERS</p>
-        <h2>Supporting every member of our team.</h2>
-        <span>ASHFIELD STAFF TRAINING</span>
+        <h3>Your development matters.</h3>
+        <p>Build your knowledge, strengthen your skills and achieve your professional goals.</p>
+        <div class="hero-card-footer">ASHFIELD PROFESSIONAL LEARNING</div>
       </div>
     </section>
 
-    <section class="features">
+    <section class="features" id="courses">
       <div class="section-heading">
-        <span class="eyebrow">YOUR LEARNING SPACE</span>
-        <h2>Everything in one place.</h2>
-        <p>Your training journey starts here.</p>
+        <span>YOUR LEARNING JOURNEY</span>
+        <h2>Everything you need to develop</h2>
+        <p>Access your professional learning in one convenient place.</p>
       </div>
 
       <div class="feature-grid">
-
-        <article class="feature">
-          <div class="feature-icon">▤</div>
-          <h3>Training courses</h3>
-          <p>Access your assigned staff training and learning materials.</p>
+        <article class="feature-card">
+          <div class="feature-icon">📚</div>
+          <h3>Training Courses</h3>
+          <p>Explore professional training courses and develop new skills.</p>
         </article>
 
-        <article class="feature">
+        <article class="feature-card">
           <div class="feature-icon">✓</div>
           <h3>Assessments</h3>
-          <p>Complete quizzes and check your understanding.</p>
+          <p>Complete assessments to demonstrate your understanding.</p>
         </article>
 
-        <article class="feature">
-          <div class="feature-icon">★</div>
+        <article class="feature-card">
+          <div class="feature-icon">🏆</div>
           <h3>Certificates</h3>
-          <p>View certificates awarded for completed courses.</p>
+          <p>Access certificates and celebrate your achievements.</p>
         </article>
 
-        <article class="feature">
-          <div class="feature-icon">↗</div>
-          <h3>Progress tracking</h3>
-          <p>Keep track of your learning and course completion.</p>
+        <article class="feature-card">
+          <div class="feature-icon">📈</div>
+          <h3>My Progress</h3>
+          <p>Keep track of your training and professional development.</p>
         </article>
+      </div>
+    </section>
 
+    <section class="about" id="about">
+      <div>
+        <span>OUR COMMITMENT</span>
+        <h2>Investing in our people.</h2>
+        <p>
+          At Ashfield, we believe that continuous professional
+          development helps our staff grow, succeed and deliver
+          their very best.
+        </p>
+      </div>
+      <div class="about-highlight">
+        <h3>Learn something new.</h3>
+        <p>Every day is an opportunity to develop.</p>
       </div>
     </section>
 
     <section class="login-section" id="login">
-
-      <div>
-        <span class="eyebrow">STAFF ACCESS</span>
-        <h2>Ready to start learning?</h2>
-        <p>Sign in to access your personal training dashboard.</p>
-      </div>
-
-      <div class="login-panel">
-        <h3>Staff portal</h3>
-        <p>Your secure staff login is available here.</p>
-
-        <button
-          class="primary-button"
-          id="loginButton"
-          type="button"
-        >
-          Staff sign in →
-        </button>
-
-        <small>Accounts are created by an academy administrator.</small>
-
-        <p
-          id="loginMessage"
-          class="login-message"
-          aria-live="polite"
-        ></p>
-      </div>
-
+      <h2>Ready to continue learning?</h2>
+      <p>Access your personal staff training portal.</p>
+      <a href="login.html" class="primary-button">Access Staff Portal</a>
     </section>
-
   </main>
 
-  <footer>
-    <strong>ASHFIELD STAFF TRAINING ACADEMY</strong>
-    <p>Learning and development for every member of staff.</p>
+  <footer id="contact">
+    <div class="brand">
+      <div class="brand-logo">A</div>
+      <div>
+        <h2>Ashfield</h2>
+        <span>STAFF TRAINING ACADEMY</span>
+      </div>
+    </div>
+    <p>© 2026 Ashfield Staff Training Academy. All rights reserved.</p>
   </footer>
-
-  <script src="script.js"></script>
 
 </body>
 </html>
