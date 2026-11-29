@@ -276,4 +276,49 @@ footer p {
   }
 }
 
+
+/* ASHFIELD STAFF LOGIN */
+
+.login-panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.login-panel label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #263b50;
+}
+
+.login-panel input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d5dee8;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+}
+
+.login-panel input:focus {
+  border-color: #347fbd;
+  box-shadow: 0 0 0 3px #347fbd20;
+}
+
+.login-panel form button {
+  margin-top: 8px;
+}
+
+.login-panel button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.login-message {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+
 }
