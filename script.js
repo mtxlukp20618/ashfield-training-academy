@@ -6,7 +6,7 @@
 
 const SUPABASE_URL = "https://hbojxfqhlagdpcooxzeb.supabase.co";
 
-// KEEP YOUR EXISTING SUPABASE PUBLISHABLE KEY HERE
+// PUT YOUR EXISTING SUPABASE PUBLISHABLE KEY HERE
 const SUPABASE_KEY = "sb_publishable_0tAOZEjdUi14QMlJnLfrJA_UYqNwNvt";
 
 let db = null;
@@ -27,16 +27,9 @@ function loadSupabase() {
     }
 
     const script = document.createElement("script");
-
-    script.src =
-      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
-
+    script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
     script.onload = resolve;
-
-    script.onerror = () => {
-      reject(new Error("Could not load Supabase."));
-    };
-
+    script.onerror = () => reject(new Error("Could not load Supabase."));
     document.head.appendChild(script);
   });
 }
@@ -60,12 +53,9 @@ function escapeHTML(value) {
 ===================================================== */
 
 function showLogin() {
-  // Prevent duplicate login windows.
   const existing = document.getElementById("academyLoginModal");
 
-  if (existing) {
-    existing.remove();
-  }
+  if (existing) existing.remove();
 
   const modal = document.createElement("div");
 
@@ -78,17 +68,18 @@ function showLogin() {
       <h2>Ashfield Staff Login</h2>
 
       <p class="academy-muted">
-        Sign in using your staff account.
+        Sign in using your staff username.
       </p>
 
       <form id="academyLoginForm">
 
-        <label>Email address</label>
+        <label>Username</label>
 
         <input
-          id="academyEmail"
-          type="email"
-          placeholder="Your staff email"
+          id="academyUsername"
+          type="text"
+          placeholder="Your staff username"
+          autocomplete="username"
           required
         >
 
@@ -98,13 +89,11 @@ function showLogin() {
           id="academyPassword"
           type="password"
           placeholder="Your password"
+          autocomplete="current-password"
           required
         >
 
-        <button
-          class="academy-button"
-          type="submit"
-        >
+        <button class="academy-button" type="submit">
           Sign in
         </button>
 
@@ -139,34 +128,44 @@ function showLogin() {
       event.preventDefault();
 
       const message = modal.querySelector("#academyLoginMessage");
-      const submitButton = modal.querySelector(
-        'button[type="submit"]'
-      );
+      const submitButton = modal.querySelector('button[type="submit"]');
 
-      const email = modal.querySelector("#academyEmail").value.trim();
+      const username = modal.querySelector("#academyUsername").value.trim();
       const password = modal.querySelector("#academyPassword").value;
 
       message.textContent = "Signing in...";
       submitButton.disabled = true;
 
       try {
-        const { error } = await db.auth.signInWithPassword({
-          email,
-          password
-        });
+        const { data, error } = await db.functions.invoke(
+          "username-login",
+          {
+            body: { username, password }
+          }
+        );
 
-        if (error) {
-          message.textContent = error.message;
-          submitButton.disabled = false;
-          return;
+        if (error) throw error;
+
+        if (!data?.success || !data.session) {
+          throw new Error(data?.error || "Unable to sign in.");
         }
 
-        modal.remove();
+        const { error: sessionError } = await db.auth.setSession({
+          access_token: data.session.access_token,
+          refresh_token: data.session.refresh_token
+        });
 
+        if (sessionError) throw sessionError;
+
+        modal.remove();
         await restoreSession();
 
       } catch (error) {
-        message.textContent = error.message;
+        console.error("Login error:", error);
+
+        message.textContent =
+          error.message || "Something went wrong.";
+
         submitButton.disabled = false;
       }
     }
@@ -184,9 +183,7 @@ async function getProfile(user) {
     .eq("id", user.id)
     .maybeSingle();
 
-  if (error) {
-    throw error;
-  }
+  if (error) throw error;
 
   if (!data) {
     throw new Error("Your staff profile could not be found.");
@@ -216,41 +213,24 @@ function createDashboard() {
 
       <nav class="academy-nav">
 
-        <button data-page="dashboard">
-          ▦ Dashboard
-        </button>
-
-        <button data-page="courses">
-          ▤ Training courses
-        </button>
-
-        <button data-page="staff">
-          ♙ Staff management
-        </button>
-
-        <button data-page="assessments">
-          ✓ Assessments
-        </button>
-
-        <button data-page="certificates">
-          ★ Certificates
-        </button>
+        <button data-page="dashboard">▦ Dashboard</button>
+        <button data-page="courses">▤ Training courses</button>
+        <button data-page="staff">♙ Staff management</button>
+        <button data-page="assessments">✓ Assessments</button>
+        <button data-page="certificates">★ Certificates</button>
 
       </nav>
 
       <p class="academy-muted">ACCOUNT</p>
 
       <nav class="academy-nav">
-        <button data-page="settings">
-          ⚙ Settings
-        </button>
+        <button data-page="settings">⚙ Settings</button>
       </nav>
 
       <div style="margin-top:auto;padding-top:25px;">
         <strong id="academyRole"></strong>
         <br>
         <small id="academyEmail"></small>
-
         <br><br>
 
         <button
@@ -270,33 +250,27 @@ function createDashboard() {
         <span>ASHFIELD STAFF TRAINING ACADEMY</span>
       </header>
 
-      <section
-        class="academy-content"
-        id="academyContent"
-      >
+      <section class="academy-content" id="academyContent">
         Loading dashboard...
       </section>
 
     </main>
   `;
 
-  // Replace the public page with the dashboard.
   document.body.replaceChildren(app);
 
   app.querySelector("#academyRole").textContent =
     currentRole.replaceAll("_", " ").toUpperCase();
 
   app.querySelector("#academyEmail").textContent =
-    currentUser.email;
+    currentUser.email || "";
 
-  // Navigation.
   app.querySelectorAll("[data-page]").forEach(button => {
     button.addEventListener("click", () => {
       showPage(button.dataset.page);
     });
   });
 
-  // Logout.
   app.querySelector("#academyLogout").addEventListener(
     "click",
     async () => {
@@ -383,9 +357,7 @@ async function showPage(page) {
 
       <h2>Recent courses</h2>
 
-      <div id="recentCourses">
-        Loading courses...
-      </div>
+      <div id="recentCourses">Loading courses...</div>
     `;
 
     const createButton = content.querySelector("#quickCreate");
@@ -400,7 +372,6 @@ async function showPage(page) {
     );
 
     loadDashboardCourses();
-
     return;
   }
 
@@ -420,9 +391,7 @@ async function showPage(page) {
           : ""
       }
 
-      <div id="courseList">
-        Loading courses...
-      </div>
+      <div id="courseList">Loading courses...</div>
     `;
 
     const createButton = content.querySelector("#createCourse");
@@ -432,7 +401,6 @@ async function showPage(page) {
     }
 
     loadCourses();
-
     return;
   }
 
@@ -448,9 +416,7 @@ async function showPage(page) {
 
     <div class="academy-card">
       <h3>Coming soon</h3>
-      <p>
-        This section is ready for us to build next.
-      </p>
+      <p>This section is ready for us to build next.</p>
     </div>
   `;
 }
@@ -477,9 +443,7 @@ async function loadDashboardCourses() {
   const count = document.getElementById("courseCount");
   const published = document.getElementById("publishedCount");
 
-  if (count) {
-    count.textContent = data.length;
-  }
+  if (count) count.textContent = data.length;
 
   if (published) {
     published.textContent =
@@ -549,11 +513,7 @@ async function loadCourses() {
 
     card.innerHTML = `
       <h3>${escapeHTML(course.title)}</h3>
-
-      <p>
-        ${escapeHTML(course.description || "No description provided.")}
-      </p>
-
+      <p>${escapeHTML(course.description || "No description provided.")}</p>
       <p class="academy-muted">
         Status: ${escapeHTML(course.status || "draft")}
       </p>
@@ -589,7 +549,6 @@ function createCoursePopup() {
       <form id="newCourseForm">
 
         <label>Course title</label>
-
         <input
           id="courseTitle"
           required
@@ -597,17 +556,13 @@ function createCoursePopup() {
         >
 
         <label>Course description</label>
-
         <textarea
           id="courseDescription"
           rows="4"
           placeholder="Describe what staff will learn..."
         ></textarea>
 
-        <button
-          class="academy-button"
-          type="submit"
-        >
+        <button class="academy-button" type="submit">
           Create course
         </button>
 
@@ -619,10 +574,7 @@ function createCoursePopup() {
           Cancel
         </button>
 
-        <p
-          id="courseMessage"
-          class="academy-message"
-        ></p>
+        <p id="courseMessage" class="academy-message"></p>
 
       </form>
 
@@ -658,24 +610,25 @@ function createCoursePopup() {
       button.disabled = true;
       message.textContent = "Creating course...";
 
-      const { error } = await db
-        .from("courses")
-        .insert({
-          title,
-          description,
-          status: "draft",
-          created_by: currentUser.id
-        });
+      try {
+        const { error } = await db
+          .from("courses")
+          .insert({
+            title,
+            description,
+            status: "draft",
+            created_by: currentUser.id
+          });
 
-      if (error) {
+        if (error) throw error;
+
+        modal.remove();
+        showPage("courses");
+
+      } catch (error) {
         message.textContent = error.message;
         button.disabled = false;
-        return;
       }
-
-      modal.remove();
-
-      showPage("courses");
     }
   );
 }
@@ -687,15 +640,11 @@ function createCoursePopup() {
 async function restoreSession() {
   const { data, error } = await db.auth.getSession();
 
-  if (error) {
-    throw error;
-  }
+  if (error) throw error;
 
   const user = data.session?.user;
 
-  if (!user) {
-    return;
-  }
+  if (!user) return;
 
   currentUser = user;
 
@@ -727,14 +676,12 @@ async function initialiseAcademy() {
       SUPABASE_KEY
     );
 
-    // CONNECT THE PUBLIC LOGIN BUTTON.
     const loginButton = document.getElementById("loginButton");
 
     if (loginButton) {
       loginButton.addEventListener("click", showLogin);
     }
 
-    // RESTORE AN EXISTING LOGIN.
     await restoreSession();
 
   } catch (error) {
